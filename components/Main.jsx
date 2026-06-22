@@ -37,7 +37,12 @@ export default function Main() {
     
     return (
         <main>
-            <form action={addIngredient} className="add-ingredient-form">
+            <form onSubmit={(e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                addIngredient(formData);
+                e.target.reset();
+            }} className="add-ingredient-form">
                 <input
                     type="text"
                     placeholder="e.g. oregano"
